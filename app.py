@@ -1,7 +1,9 @@
-import os
 import asyncio
+import os
+
+import commands.commands
 import discord
-from discord.ext import commands
+from discord.ext import app_commands, commands
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -49,6 +51,14 @@ async def on_ready():
             voice_client.play(audio)
 
         await asyncio.sleep(1)
+
+
+# Commands here, perhaps put them in a class?
+@bot.tree.command(name="echo", description="Echoes a message.")
+@app_commands.describe(message="The message to echo.")
+async def echo(interaction: discord.Interaction, message: str) -> None:
+
+    await interaction.response.send_message(message)
 
 
 bot.run(TOKEN)
