@@ -1,4 +1,7 @@
-cd /home/kaiapi/247bot
+#!/usr/bin/env bash
+set -e
+
+cd /home/kaiapi/aiasaka
 
 docker stop aiasaka || true
 docker rm aiasaka || true

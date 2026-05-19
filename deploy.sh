@@ -1,8 +1,9 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -e
 
-cd /home/kaiapi/aiasaka || exit
+cd /home/kaiapi/aiasaka
 
-echo "Stopping container..."
+echo "Stopping old container..."
 docker stop aiasaka || true
 docker rm aiasaka || true
 
@@ -17,3 +18,4 @@ docker run -d \
   aiasaka
 
 echo "Deployment complete!"
+docker logs --tail=50 aiasaka

@@ -1,5 +1,8 @@
+#!/usr/bin/env bash
+set -e
+
 docker run -d \
-  --name 247bot \
+  --name aiasaka \
   --restart unless-stopped \
   --env-file .env \
-  247bot
+  aiasaka

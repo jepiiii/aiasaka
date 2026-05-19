@@ -1,4 +1,10 @@
-__pycache__
-*.pyc
 .git
 .gitignore
+.env
+.env.local.backup
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
